@@ -161,7 +161,7 @@ header .nav .btn{flex:0 0 auto;padding:7px 15px;font-weight:600}
 <div class="app"><div class="cloud" id="cloudStatus">이 기기에서 사용 중 · Google 로그인 전</div>
 <section id="calendarTab"><div class="section-head"><div><div class="compact-header">이어지는 나의 일정</div><div class="muted">위아래로 이어지는 날짜를 살펴보세요.</div></div><button class="btn primary" id="addEvent">+ 일정</button></div><div class="planner" id="planner"></div><div class="flex space" style="margin-top:12px"><button class="btn" id="older">↑ 이전 날짜 더 보기</button><button class="btn" id="newer">다음 날짜 더 보기 ↓</button></div><div class="footer">날짜 숫자: 하루 시간표 · +: 새 일정 · PC: 날짜 사이 드래그 · 모바일: 날짜 길게 누르고 종료 날짜 터치</div></section>
 <section id="ledgerTab" hidden><div class="section-head"><div class="compact-header">소비 기록</div><button class="btn primary" id="addExpense">+ 지출</button></div><div class="flex" style="margin-bottom:13px"><button class="btn tiny" id="ledgerPrev">←</button><strong id="ledgerMonth"></strong><button class="btn tiny" id="ledgerNext">→</button></div><div class="grid3" id="budgetTiles"></div><div id="dailyBudget" class="daily-budget" hidden></div><div class="flex" style="margin:12px 0"><button class="btn" id="editBudget">예산 설정</button><button class="btn" id="addFixed">+ 고정비 등록</button><button class="btn" id="manageCategories">소비 분류 관리</button><button class="btn" id="reviewOrphanExpenses">삭제된 일정의 지출 정리</button></div><div class="columns"><div class="card"><strong>고정비 예정·확정</strong><div id="fixedSummary" class="fixed-summary"></div><div id="fixedList"></div></div><div class="card"><strong>이번 달 지출</strong><div id="expenseList" class="expense-list"></div><button class="btn expense-more-btn" type="button" id="expenseMore" hidden aria-expanded="false">지출 내역 더보기 ▾</button></div></div><div class="card" style="margin-top:12px"><strong>소비 분석</strong><p class="muted">카테고리별 지출과 전월 비교 (실제 결제 기준)</p><div id="report"></div></div></section>
-<section id="settingsTab" hidden><div class="card"><h2 style="margin-top:0;font-size:17px">세로이 설정</h2><p class="muted">일정과 지출은 같은 Google 계정으로 로그인한 기기에서 동기화됩니다. 사이트 자체는 공개되어 있어도 데이터베이스 접근은 Firebase 규칙으로 제한됩니다.</p><div class="flex"><button class="btn primary" id="signInGoogle">Google 로그인</button><button class="btn" id="signOutGoogle" hidden>로그아웃</button><button class="btn" id="uploadLocal" hidden>이 기기의 기록을 클라우드에 올리기</button></div><div class="hr"></div><div class="flex"><button class="btn" id="export">JSON 백업 저장</button><button class="btn" id="import">JSON 백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="warn">새 버전으로 바꾸기 전에는 반드시 백업하세요. 기존 플래너의 기록은 같은 브라우저에 남아 있을 수 있지만, 로그인한 클라우드 기록이 있으면 그 데이터가 우선 적용됩니다.</p></div></section></div>
+<section id="settingsTab" hidden><div class="card"><h2 style="margin-top:0;font-size:17px">세로이 설정</h2><p class="muted">일정과 지출은 같은 Google 계정으로 로그인한 기기에서 동기화됩니다. 사이트 자체는 공개되어 있어도 데이터베이스 접근은 Firebase 규칙으로 제한됩니다.</p><div class="flex"><button class="btn primary" id="signInGoogle">Google 로그인</button><button class="btn" id="signOutGoogle" hidden>로그아웃</button><button class="btn" id="uploadLocal" hidden>이 기기의 기록을 클라우드에 올리기</button></div><div class="hr"></div><div style="border:1px solid #e2e9e0;border-radius:11px;padding:13px;background:#f7faf6"><strong style="font-size:14px">잠금화면 위젯 자동 연결</strong><p class="muted" style="line-height:1.65">처음 한 번만 연결하면 위젯이 Firebase에서 최신 일정을 읽습니다. 연결 정보는 비밀번호처럼 중요한 인증 정보입니다. 본인 아이폰에서만 복사·붙여넣기하고 다른 사람에게 공유하지 마세요.</p><button type="button" class="btn" id="widgetPair" hidden>위젯 연결 정보 복사</button><p class="muted" id="widgetPairHint">연결하려면 Google 로그인 후 이 버튼을 사용하세요.</p></div><div class="hr"></div><div style="border:1px solid #dbe7dc;border-radius:11px;padding:13px;background:#f7faf6"><strong style="font-size:14px">아이폰 기본 캘린더 연동</strong><p class="muted" style="line-height:1.7">세로이!!의 일정명·날짜·시간만 Google 캘린더의 전용 캘린더로 복사합니다. 지출·메모는 전송하지 않습니다. Google Calendar API를 활성화해야 합니다. 세로이에서 변경할 때, 연결 권한이 살아 있는 동안 자동으로 동기화됩니다.</p><div class="flex"><button type="button" class="btn primary" id="calendarConnect">Google 캘린더 연결·동기화</button><button type="button" class="btn" id="calendarSync" disabled>지금 동기화</button><button type="button" class="btn" id="calendarDisconnect">자동 동기화 중지</button></div><p class="muted" id="calendarSyncStatus" role="status">연결 전 · 세로이 데이터는 외부 캘린더로 전송되지 않습니다.</p><p class="muted">단방향 동기화: 세로이 → Google 캘린더. Google 캘린더에서 수정한 내용은 다음 동기화 때 덮어쓸 수 있습니다. 세로이를 닫았거나 Google 권한이 만료되면 자동 갱신되지 않습니다.</p></div><div class="hr"></div><div class="flex"><button class="btn" id="export">JSON 백업 저장</button><button class="btn" id="import">JSON 백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="warn">새 버전으로 바꾸기 전에는 반드시 백업하세요. 기존 플래너의 기록은 같은 브라우저에 남아 있을 수 있지만, 로그인한 클라우드 기록이 있으면 그 데이터가 우선 적용됩니다.</p></div></section></div>
 <div class="modal-bg" id="eventModal" hidden><div class="modal"><div class="flex space"><h2 id="eventHeading">일정 추가</h2><button class="btn tiny" data-close="eventModal">닫기 ×</button></div><form id="eventForm"><label class="field" for="eventName">일정 이름</label><input class="input" id="eventName" maxlength="160" required placeholder="일정 이름"><label class="field" for="eventMemo">설명·메모 (선택)</label><textarea class="input" id="eventMemo" rows="2" maxlength="1000" placeholder="잊지 말아야 할 내용 메~모"></textarea><div class="event-flag-row"><label class="checkrow"><input type="checkbox" id="eventImportant"> ★ 중요한 일정 강조</label><label class="checkrow"><input type="checkbox" id="eventNoTime"> 시간 지정 안 함</label></div><div id="timeFields"><div class="flex" style="margin-top:10px"><b style="font-size:13px">시간</b><span class="helpwrap"><button type="button" class="help" aria-label="시간 입력 도움말" aria-expanded="false">?</button><span class="tooltip">24시간 형식의 숫자 4자리로 입력하세요. 예: 0900, 1700. Tab 키로 다음 입력칸으로 이동합니다.</span></span></div><div class="two"><div><label class="field" for="eventStartTime">시작</label><input class="input" id="eventStartTime" maxlength="5" inputmode="numeric" placeholder="0900"></div><div><label class="field" for="eventEndTime">종료 (선택)</label><input class="input" id="eventEndTime" maxlength="5" inputmode="numeric" placeholder="선택"></div></div></div><label class="checkrow"><input type="checkbox" id="eventMulti"> 여러 날에 걸친 일정</label><div id="eventSingleDateField"><label class="field" for="eventSingleDate">날짜</label><input type="date" class="input" id="eventSingleDate"></div><div class="two" id="eventDateFields" hidden><div><label class="field" for="eventStartDate">시작 날짜</label><input class="input" type="date" id="eventStartDate"></div><div><label class="field" for="eventEndDate">종료 날짜</label><input class="input" type="date" id="eventEndDate"></div></div><label class="checkrow" id="repeatToggle"><input type="checkbox" id="repeatWeekly"> 매주 반복</label><div id="repeatFields" hidden><label class="checkrow"><input type="checkbox" id="repeatNoEnd"> 종료일 설정 안 함</label><div id="repeatUntilWrap"><label class="field" for="repeatUntil">반복 종료일</label><input class="input" type="date" id="repeatUntil"></div></div><div id="repeatEditScope" hidden><label class="field" for="eventScope">반복 일정 변경 범위</label><select class="input" id="eventScope"><option value="all">반복 일정 전체</option><option value="future">이 일정 이후 모두</option><option value="single">이 일정만</option></select><p class="muted">일정의 제목·시간·메모·중요 표시·색상만 일괄 변경됩니다. 날짜와 완료 체크 상태는 회차별로 유지됩니다. 전체 수정은 개별 변경된 회차에도 적용됩니다.</p></div><label class="field">표시 색상 (선택)</label><div class="colors" id="colors"></div><div class="event-cost-fields"><div class="flex space" style="margin-top:12px"><strong style="font-size:13px">연결된 지출</strong><span class="muted" id="linkedExpenseCount"></span></div><div id="eventExpenseItems" class="event-expense-items"></div><button type="button" class="btn" id="addEventExpense" style="margin-top:9px">+ 지출 추가</button><p class="muted">추가한 지출은 가계부에만 표시됩니다. 반복 일정에서는 첫 회차에 연결됩니다.</p></div><div class="actions"><button type="button" class="btn" id="copyEvent" hidden>복사</button><button type="button" class="btn danger" id="deleteEvent" hidden>삭제</button><button type="button" class="btn" data-close="eventModal">취소</button><button class="btn primary" type="submit">저장</button></div></form></div></div>
 <div class="modal-bg" id="repeatScopeModal" hidden><div class="modal" style="max-width:430px"><h2>반복 일정 수정</h2><p class="muted">변경 내용을 어느 일정에 적용할까요?</p><div class="scope-choices"><label><input name="editScopePick" type="radio" value="single"> 이 일정만</label><label><input name="editScopePick" type="radio" value="future"> 이 일정 이후 모두</label><label><input name="editScopePick" type="radio" value="all" checked> 반복 일정 전체</label></div><div class="actions"><button type="button" class="btn" id="scopeCancel">취소</button><button type="button" class="btn primary" id="scopeConfirm">변경 사항 적용</button></div></div></div>
 <div class="modal-bg" id="repeatDeleteModal" hidden><div class="modal"><div class="flex space"><h2>반복 일정 삭제</h2><button class="btn tiny" data-close="repeatDeleteModal">닫기 ×</button></div><label class="field" for="deleteRepeatScope">삭제할 범위</label><select id="deleteRepeatScope" class="input"><option value="single">이 일정만</option><option value="future">이 일정 이후 모두</option><option value="all">반복 일정 전체</option></select><div class="actions"><button type="button" class="btn" data-close="repeatDeleteModal">취소</button><button type="button" class="btn primary" id="confirmRepeatDelete">삭제하기</button></div></div></div>
@@ -711,12 +711,118 @@ import {getFirestore,doc,onSnapshot,setDoc,serverTimestamp} from 'https://www.gs
 const cfg={apiKey:'AIzaSyCB2mVgGMhwGsijlwo3I9_wGmRy-msfh9k',authDomain:'seroi-10251.firebaseapp.com',projectId:'seroi-10251',storageBucket:'seroi-10251.firebasestorage.app',messagingSenderId:'691250366303',appId:'1:691250366303:web:456bebd7c5ce4d1a5d98ea'};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);const $=s=>document.getElementById(s);let user=null,ready=false,docRef=null,unsub=null,timer=null,writing=false,dirty=false,cloudExists=false,localDirty=false;
 function status(s,state=''){$('cloudStatus').textContent=s;$('cloudStatus').className='cloud '+state}
-function buttons(){$('signInGoogle').hidden=!!user;$('signOutGoogle').hidden=!user;$('uploadLocal').hidden=!(user&&ready&&!cloudExists&&window.seroiDataBridge.hasLocal())}
+function buttons(){$('signInGoogle').hidden=!!user;$('signOutGoogle').hidden=!user;$('uploadLocal').hidden=!(user&&ready&&!cloudExists&&window.seroiDataBridge.hasLocal());$('widgetPair').hidden=!(user&&ready);$('widgetPairHint').textContent=user&&ready?'본인 아이폰에서 위젯 연결 시에만 복사해 주세요.':'연결하려면 Google 로그인 후 이 버튼을 사용하세요.'}
 function error(e){console.error('Firebase error',e);status('동기화 오류: '+(e?.message||String(e)),'error')}
-async function send(){if(!user||!ready||!docRef)return;if(writing){dirty=true;return}if(!navigator.onLine){status('오프라인 · 이 기기에 임시 저장','error');return}writing=true;dirty=false;status('클라우드 저장 중…');try{await setDoc(docRef,{...window.seroiDataBridge.get(),updatedAt:serverTimestamp()});cloudExists=true;localDirty=false;status('✓ '+user.email+' · 동기화 완료','success')}catch(e){error(e)}finally{writing=false;buttons();if(dirty)queue()}}
+// 세로이!! → 앱이 생성한 Google 전용 캘린더. OAuth 토큰은 메모리에만 저장합니다.
+const GC_SCOPE='https://www.googleapis.com/auth/calendar.app.created';
+let gcToken='',gcExpires=0,gcCalendar='',gcBusy=false,gcPending=false,gcEnabled=false;
+const gcStatus=(message)=>{const n=$('calendarSyncStatus');if(n)n.textContent=message};
+const gcKey=(uid,suffix)=>'seroi-gcal-'+uid+'-'+suffix;
+function gcButtons(){
+ $('calendarConnect').disabled=!(user&&ready);
+ $('calendarSync').disabled=!(user&&ready&&gcToken&&Date.now()<gcExpires);
+ $('calendarDisconnect').disabled=!user;
+}
+async function gcApi(method,path,payload=null){
+ if(!gcToken||Date.now()>=gcExpires)throw Error('Google 캘린더 권한이 만료되었습니다. 「연결·동기화」를 다시 눌러 주세요.');
+ const result=await fetch('https://www.googleapis.com/calendar/v3/'+path,{method,headers:{Authorization:'Bearer '+gcToken,...(payload?{'Content-Type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{})});
+ if(result.status===204)return null;
+ const value=await result.json().catch(()=>({}));
+ if(!result.ok){const err=new Error(value.error?.message||'Google Calendar API 오류 '+result.status);err.status=result.status;throw err}
+ return value;
+}
+async function gcStableId(uid,eventId){const bytes=new TextEncoder().encode(uid+'|'+eventId);const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));return 'a'+Array.from(hash).slice(0,17).map(b=>b.toString(16).padStart(2,'0')).join('')}
+const gcLocalTime=(day,time)=>day+'T'+(time||'00:00')+':00';
+function gcAddDays(day,n){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function gcPayload(e,id,owner){
+ const allday=!e.startTime;
+ let start,end;
+ if(allday){start={date:e.start};end={date:gcAddDays(e.end,1)}}
+ else{
+  start={dateTime:gcLocalTime(e.start,e.startTime),timeZone:'Asia/Seoul'};
+  let ed=e.end,et=e.endTime||'';
+  if(!et){if(e.end!==e.start){ed=gcAddDays(e.end,1);et='00:00'}else{const d=new Date(gcLocalTime(e.start,e.startTime));d.setMinutes(d.getMinutes()+60);ed=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');et=[String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0')].join(':')}}
+  if(ed===e.start&&et<=e.startTime){ed=gcAddDays(ed,1)}
+  end={dateTime:gcLocalTime(ed,et),timeZone:'Asia/Seoul'};
+ }
+ const summary=(e.important?'★ ':'')+(e.title||'일정');
+ const signature=JSON.stringify([summary,start,end]);
+ return {id,summary,start,end,transparency:'opaque',extendedProperties:{private:{seroiSource:'seroi-v1',seroiOwner:owner,seroiEventId:String(e.id),seroiSignature:signature}}};
+}
+async function gcEnsureCalendar(){
+ if(gcCalendar){try{await gcApi('GET','calendars/'+encodeURIComponent(gcCalendar));return gcCalendar}catch(e){if(e.status!==404)throw e;gcCalendar=''}}
+ const created=await gcApi('POST','calendars',{summary:'세로이!!',timeZone:'Asia/Seoul',description:'세로이!!에서 자동 생성한 보기용 캘린더. 일정은 세로이에서 수정하세요.'});
+ gcCalendar=created.id;
+ localStorage.setItem(gcKey(user.uid,'id'),gcCalendar);
+ return gcCalendar;
+}
+async function gcListAll(cal){let token='',items=[];do{let path='calendars/'+encodeURIComponent(cal)+'/events?maxResults=2500&showDeleted=false';if(token)path+='&pageToken='+encodeURIComponent(token);const result=await gcApi('GET',path);items.push(...(result.items||[]));token=result.nextPageToken||'';if(items.length>10000)throw Error('캘린더 일정이 너무 많습니다. 연동 범위를 확인해 주세요.')}while(token);return items}
+async function gcSync(){
+ if(!gcEnabled||!user||!ready||!cloudExists)return;
+ if(gcBusy){gcPending=true;return}
+ if(!gcToken||Date.now()>=gcExpires){gcStatus('Google 권한이 만료되었습니다. 연결·동기화를 한 번 눌러 주세요.');gcButtons();return}
+ gcBusy=true;gcPending=false;
+ try{
+  gcStatus('세로이!! 일정 동기화 중…');
+  const uid=user.uid,cal=await gcEnsureCalendar();
+  const source=window.seroiDataBridge.get().events||[];
+  const from='2026-11-01',to=gcAddDays(new Date().toISOString().slice(0,10),370);
+  const wanted=new Map();
+  for(const e of source){
+   if(!e.id||!e.start||!e.end||e.end<from||e.start>to)continue;
+   const id=await gcStableId(uid,String(e.id));wanted.set(id,gcPayload(e,id,uid));
+  }
+  if(wanted.size>900){throw Error('일정이 900건을 넘어 이번 동기화를 중단했습니다. 날짜 범위를 조정해야 합니다.')}
+  const existing=await gcListAll(cal),seen=new Map(existing.filter(e=>e.extendedProperties?.private?.seroiSource==='seroi-v1'&&e.extendedProperties?.private?.seroiOwner===uid).map(e=>[e.id,e]));
+  let inserted=0,updated=0,deleted=0;
+  for(const [id,desired] of wanted){
+   const original=seen.get(id);
+   if(original){seen.delete(id);if(original.extendedProperties?.private?.seroiSignature===desired.extendedProperties.private.seroiSignature)continue;
+    await gcApi('PUT','calendars/'+encodeURIComponent(cal)+'/events/'+encodeURIComponent(id),desired);updated++;
+   }else{try{await gcApi('POST','calendars/'+encodeURIComponent(cal)+'/events',desired);inserted++}catch(e){if(e.status===409){await gcApi('PUT','calendars/'+encodeURIComponent(cal)+'/events/'+encodeURIComponent(id),desired);updated++}else throw e}}
+  }
+  for(const [id,old] of seen){
+   const day=old.start?.date||old.start?.dateTime?.slice(0,10)||'';
+   if(day<from||day>to)continue;
+   await gcApi('DELETE','calendars/'+encodeURIComponent(cal)+'/events/'+encodeURIComponent(id));deleted++;
+  }
+  gcStatus('✓ 동기화 완료 · 신규 '+inserted+'건 / 변경 '+updated+'건 / 삭제 '+deleted+'건 · 아이폰 캘린더에서 「세로이!!」를 표시해 주세요.');
+ }catch(e){console.error('Google calendar sync',e);gcStatus('동기화 실패: '+e.message)}
+ finally{gcBusy=false;gcButtons();if(gcPending){gcPending=false;gcSync()}}
+}
+$('calendarConnect').onclick=async()=>{
+ if(!user||!ready){alert('먼저 세로이 Google 로그인을 완료해 주세요.');return}
+ const priorUid=user.uid;
+ try{
+  const provider=new GoogleAuthProvider();provider.addScope(GC_SCOPE);
+  const result=await signInWithPopup(auth,provider);
+  if(result.user.uid!==priorUid){gcStatus('다른 Google 계정이 선택되었습니다. 기존 세로이 계정으로 다시 로그인해 주세요.');return}
+  const access=GoogleAuthProvider.credentialFromResult(result)?.accessToken;
+  if(!access)throw Error('Google 캘린더 접근 토큰을 받지 못했습니다.');
+  gcToken=access;gcExpires=Date.now()+50*60*1000;gcEnabled=true;
+  localStorage.setItem(gcKey(user.uid,'enabled'),'1');
+  gcCalendar=localStorage.getItem(gcKey(user.uid,'id'))||'';
+  gcButtons();await gcSync();
+ }catch(e){gcStatus('연결 실패: '+(e.message||String(e))+' · Google Calendar API 활성화 및 OAuth 동의 설정을 확인해 주세요.')}
+};
+$('calendarSync').onclick=()=>gcSync();
+$('calendarDisconnect').onclick=()=>{if(!user)return;gcEnabled=false;gcToken='';gcExpires=0;localStorage.removeItem(gcKey(user.uid,'enabled'));gcStatus('자동 동기화가 중지되었습니다. 이미 Google 캘린더로 보낸 일정은 그대로 남습니다.');gcButtons()};
+async function send(){if(!user||!ready||!docRef)return;if(writing){dirty=true;return}if(!navigator.onLine){status('오프라인 · 이 기기에 임시 저장','error');return}writing=true;dirty=false;status('클라우드 저장 중…');try{await setDoc(docRef,{...window.seroiDataBridge.get(),updatedAt:serverTimestamp()});cloudExists=true;localDirty=false;status('✓ '+user.email+' · 동기화 완료','success');if(gcEnabled)gcSync()}catch(e){error(e)}finally{writing=false;buttons();if(dirty)queue()}}
 function queue(){if(!user||!ready)return;if(!cloudExists&&window.seroiDataBridge.hasLocal()){status('이 기기의 기록을 클라우드로 올릴지 선택해 주세요.','error');buttons();return}clearTimeout(timer);timer=setTimeout(send,700)}
 window.seroiCloudChanged=()=>{localDirty=true;if(user&&ready)queue()};
 $('signInGoogle').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){error(e)}};$('signOutGoogle').onclick=async()=>{if(confirm('Google 계정에서 로그아웃할까요?'))await signOut(auth)};
+$('widgetPair').onclick=async()=>{
+  if(!user||!ready){alert('먼저 Google 로그인과 클라우드 연결을 완료해 주세요.');return}
+  if(!confirm('위젯 연결 정보에는 세로이 계정에 접근할 수 있는 인증 토큰이 들어 있습니다. 본인 아이폰 Scriptable에서만 사용하고 타인에게 보내거나 공개 저장소에 올리지 마세요. 복사할까요?'))return;
+  try{
+    await user.getIdToken();
+    const token=user.refreshToken;
+    if(!token)throw Error('인증 토큰을 찾을 수 없습니다. 다시 로그인해 주세요.');
+    const payload=JSON.stringify({kind:'seroi-widget-pair-v1',projectId:cfg.projectId,refreshToken:token});
+    await navigator.clipboard.writeText(payload);
+    alert('연결 정보를 복사했습니다. 이제 Scriptable 앱에서 새 위젯 스크립트 → 연결 정보 붙여넣기를 선택해 주세요. 붙여넣은 뒤에는 클립보드에 남지 않도록 정리합니다.');
+  }catch(e){alert('복사에 실패했습니다: '+(e.message||e)+'\n아이폰 Safari에서 로그인한 다음 다시 시도해 주세요.')}
+};
 $('uploadLocal').onclick=async()=>{if(!confirm('이 기기의 기록을 클라우드에 올릴까요? 기존 기록이 있는 다른 기기에서는 먼저 백업하세요.'))return;cloudExists=true;buttons();await send()};
-onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}clearTimeout(timer);user=u;ready=false;docRef=null;cloudExists=false;localDirty=false;buttons();if(!u){status('Google 로그인 전 · 이 기기에만 저장됩니다');return}status(u.email+' · 클라우드 연결 중…');docRef=doc(db,'planners',u.uid);let first=true;unsub=onSnapshot(docRef,snap=>{if(first){first=false;ready=true;if(snap.exists()){cloudExists=true;try{window.seroiDataBridge.apply(snap.data());status('✓ '+u.email+' · 클라우드 기록 불러옴','success')}catch(e){error(e)}}else if(window.seroiDataBridge.hasLocal()){status('기존 기기 기록이 있습니다 · 설정에서 클라우드로 올리기 선택','error')}else{cloudExists=true;status('✓ '+u.email+' · 새 클라우드 준비됨','success')}buttons();return}if(snap.metadata.hasPendingWrites||writing||localDirty)return;if(snap.exists()){cloudExists=true;window.seroiDataBridge.apply(snap.data());status('✓ '+u.email+' · 다른 기기 변경 반영','success')}buttons()},e=>{ready=false;error(e);buttons()})});
+onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}clearTimeout(timer);user=u;ready=false;docRef=null;cloudExists=false;localDirty=false;gcToken='';gcExpires=0;gcCalendar=u?localStorage.getItem(gcKey(u.uid,'id'))||'':'';gcEnabled=!!(u&&localStorage.getItem(gcKey(u.uid,'enabled'))==='1');gcStatus(gcEnabled?'연동 설정이 있습니다. 연결·동기화를 눌러 권한을 갱신해 주세요.':'연결 전 · 세로이 일정은 Google 캘린더에 전송되지 않습니다.');gcButtons();buttons();if(!u){status('Google 로그인 전 · 이 기기에만 저장됩니다');return}status(u.email+' · 클라우드 연결 중…');docRef=doc(db,'planners',u.uid);let first=true;unsub=onSnapshot(docRef,snap=>{if(first){first=false;ready=true;if(snap.exists()){cloudExists=true;try{window.seroiDataBridge.apply(snap.data());status('✓ '+u.email+' · 클라우드 기록 불러옴','success')}catch(e){error(e)}}else if(window.seroiDataBridge.hasLocal()){status('기존 기기 기록이 있습니다 · 설정에서 클라우드로 올리기 선택','error')}else{cloudExists=true;status('✓ '+u.email+' · 새 클라우드 준비됨','success')}buttons();return}if(snap.metadata.hasPendingWrites||writing||localDirty)return;if(snap.exists()){cloudExists=true;window.seroiDataBridge.apply(snap.data());status('✓ '+u.email+' · 다른 기기 변경 반영','success')}buttons()},e=>{ready=false;error(e);buttons()})});
 </script></body></html>
